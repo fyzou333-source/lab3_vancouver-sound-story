@@ -104,49 +104,72 @@ var config = {
             descriptionAfter: "Press Play to listen. Compare this recording with the Downtown Eastside chapter. Which differences might relate to the occasion rather than the location? The orange point represents the area, not the exact recording location. Recording supplied through the GEOG 250 Tapestry activity."
         },
         {
-            alignment: "center",
-            title: "Toward the water, from above",
-            description: "Chapter three. The map changes to a second style: satellite imagery with place names on top. If you scroll back up, the map changes back to the first style. The imagery is made from many satellite pictures from 2024.",
-            location: { center: [-123.2639, 49.2670], zoom: 14, pitch: 30, bearing: 40 },
-            // This chapter's own style, in place of the style at the top
-            style: "./satellite-style.json"
-        },
-        {
             alignment: "left",
-            title: "Elevation and the colours of the imagery",
-            description: "Chapter four. This chapter uses the same satellite style as chapter three. The chart below is calculated from the map's view. Each row of the chart is a range of elevation. The colours in a row are the most common colours of the imagery at that elevation. Each colour in a row is clearly different from the others.",
-            location: { center: [-123.2580, 49.2690], zoom: 14.5, pitch: 0, bearing: 0 },
-            style: "./satellite-style.json",
+            title: "Listening to Pacific Spirit Park",
+            description: "The GEOG 250 Tapestry activity identifies this recording as Pacific Spirit Park. Listen before deciding how to describe this soundscape. Which sounds seem nearby, and which seem distant? Does your attention shift as the recording continues?",
+            location: {
+                center: [-123.21612, 49.25091],
+                zoom: 14.32,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
             exploreAllowed: true,
-            showMarker: false,
-            // Another web page, shown in the panel
-            embed: "./elevation-colours.html",
-            embedHeight: 150,
-            descriptionAfter: "Move the mouse over the elevation of a row. The map turns almost white outside that range of elevation. Move the mouse over a colour. Only the pixels close to that colour, at that elevation, keep their colour. The chart then shows the hex code of that colour, for example #4a5d3b. On a touch screen, tap an elevation or a colour. Drag the slider to change the saturation of the imagery on the map and in the chart. Saturation is how strong the colours are. The slider starts at +60 %, so the colours are stronger than in chapters three, five and six. In this chapter, you can also drag the map and zoom with the + and − buttons. The chart then changes."
-        },
-        {
-            alignment: "left",
-            title: "The Musqueam Declaration",
-            description: "Chapter five. In 1976, Musqueam Elders and leaders signed the Musqueam Declaration. In it, the Musqueam people declare that they “hold aboriginal title to our land”. On 10 June 2026, Musqueam marked the Declaration's 50th anniversary. The map's view includes the lands and waters that the Declaration describes, from Howe Sound to the south bank of the Fraser River and out to the centre of Georgia Strait.",
-            location: { center: [-123.1996, 49.2303], zoom: 9.3, pitch: 0, bearing: 0 },
-            style: "./satellite-style.json",
-            showMarker: false,
-            showInset: false,
-            // A video from Vimeo, shown in the panel
-            embed: "https://player.vimeo.com/video/1200153323?dnt=1",
-            embedHeight: 215,
-            descriptionAfter: "Video: Musqueam Indian Band, <i>Celebrating The 50th Anniversary Of The Musqueam Declaration</i> (2026). Read more on Musqueam's page about <a href='https://www.musqueam.bc.ca/celebrating-the-50th-anniversary-of-the-musqueam-declaration/' target='_blank'>the 50th anniversary</a>, or read <a href='https://www.musqueam.bc.ca/wp-content/uploads/2018/06/musqueam_declaration.pdf' target='_blank'>the Declaration</a> (PDF)."
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/V7DxF0PuJSA",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. Compare this recording with Chinatown: how do the sounds change your sense of activity and space? You can drag and zoom the map to explore the park's surroundings. The orange point represents the area, not the exact recording location. Recording supplied through the GEOG 250 Tapestry activity."
         },
         {
             alignment: "right",
-            title: "Pacific Spirit Regional Park",
-            description: "Chapter six. Pacific Spirit Regional Park lies between the campus and the City of Vancouver. Its forests, bog, creeks and beaches are habitat for many plants and animals.",
-            location: { center: [-123.2295, 49.2575], zoom: 12.6, pitch: 0, bearing: 0 },
-            style: "./satellite-style.json",
+            title: "Listening to Rogers Arena",
+            description: "The GEOG 250 Tapestry activity identifies this recording as Rogers Arena. Listen for changes in rhythm, intensity, and the relationship between individual and collective sounds. How does the recording suggest the size or character of the space?",
+            location: {
+                center: [-123.10908, 49.27777],
+                zoom: 17.25,
+                pitch: 0.00,
+                bearing: 0.00
+            },
             showMarker: false,
-            embed: "https://player.vimeo.com/video/490043811?h=45151a6105",
-            embedHeight: 215,
-            descriptionAfter: "Video: Metro Vancouver, <i>Pacific Spirit Regional Park Profile</i> (2020)."
+            exploreAllowed: true,
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/e-lVO6ONmC8",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. Compare this recording with Chinatown's Lunar New Year recording. How might the occasion influence what you hear in each place? You can drag and zoom the map to explore the arena's surroundings. The orange point represents the venue, not the exact recording location. Recording supplied through the GEOG 250 Tapestry activity."
+        },
+        {
+            alignment: "left",
+            title: "Listening to Stanley Park",
+            description: "The GEOG 250 Tapestry activity identifies this recording as Stanley Park. Listen for sounds that draw your attention and those that blend into the background. How does listening shape your impression of this place?",
+            location: {
+                center: [-123.14612, 49.30196],
+                zoom: 13.96,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
+            exploreAllowed: true,
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/t1Nn7TdbA3Y",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. Compare this recording with Pacific Spirit Park. Do the two park recordings suggest similar experiences, or different ones? Consider how recording time and microphone position could influence the comparison. The orange point represents the area, not the exact recording location. Recording supplied through the GEOG 250 Tapestry activity."
+        },
+        {
+            alignment: "right",
+            title: "Listening to Vancouver Transit",
+            description: "The GEOG 250 Tapestry activity identifies this recording as Vancouver Transit. Listen for sounds that suggest movement, waiting, or communication. How might these sounds help someone understand and navigate a transit journey?",
+            location: {
+                center: [-123.10915, 49.28563],
+                zoom: 15.89,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
+            exploreAllowed: true,
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/7RwS_r1zvlU",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. Waterfront is shown as a representative transit location; the recording has not been confirmed as originating here. Compare this recording with the other chapters. What can sound tell you about a place, and what requires additional context? Recording supplied through the GEOG 250 Tapestry activity."
         }
     ]
 };
