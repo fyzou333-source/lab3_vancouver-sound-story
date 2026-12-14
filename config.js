@@ -31,26 +31,7 @@ var config = {
 
     // The layers your story can show. Each layer starts invisible.
     // A chapter shows a layer when the layer's id is in the chapter's show list.
-    layers: [
-        {
-            id: "landuse",
-            type: "fill",
-            data: "https://raw.githubusercontent.com/UBCGeodata/ubc-geospatial-opendata/master/ubcv/planning/geojson/ubcv_landuse.geojson",
-            paint: {
-                // A colour for each planning status in the data's OTHER field
-                "fill-color": ["match", ["get", "OTHER"],
-                    "Existing", "#1b9e77",
-                    "Expansion", "#d95f02",
-                    "2050", "#7570b3",
-                    "Future 2050+", "#e7298a",
-                    "#999999"]
-            },
-            // The fields to show in a popup when the mouse is over an area
-            popup: ["NAME", "LANDUSE", "OTHER"],
-            // A black outline around the area under the mouse
-            outline: true
-        }
-    ],
+    layers: [],
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
