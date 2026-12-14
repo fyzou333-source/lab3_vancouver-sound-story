@@ -52,6 +52,7 @@ var config = {
         
         {
             alignment: "left",
+            id: "downtown-eastside",
             title: "Listening to the Downtown Eastside",
             description: "Begin by listening. Which sounds stand out, and which remain in the background? This recording is identified as the Downtown Eastside in the GEOG 250 Tapestry activity. The map shows the general area, not the exact recording location.",
             location: {
@@ -156,3 +157,54 @@ var config = {
 };
 
 // Your own functions go below this line (see "Run your own code at a chapter" in README.md).
+
+// Show the photograph comparison beside the Downtown Eastside chapter.
+document.addEventListener('DOMContentLoaded', function () {
+
+    const downtownChapter = document.getElementById('downtown-eastside');
+
+    // Create a separate panel on the right of the map.
+    const photoPanel = document.createElement('div');
+    photoPanel.id = 'photo-panel';
+    photoPanel.hidden = true;
+
+    photoPanel.style.position = 'fixed';
+    photoPanel.style.top = '100px';
+    photoPanel.style.right = '20px';
+    photoPanel.style.width = '34vw';
+    photoPanel.style.maxWidth = '440px';
+    photoPanel.style.height = '72vh';
+    photoPanel.style.maxHeight = '680px';
+    photoPanel.style.background = '#ffffff';
+    photoPanel.style.borderRadius = '7px';
+    photoPanel.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.18)';
+    photoPanel.style.overflow = 'hidden';
+    photoPanel.style.zIndex = '5';
+
+    // Load the photograph slider we created.
+    const photoFrame = document.createElement('iframe');
+    photoFrame.src = './photo-comparison-eastside.html';
+    photoFrame.title = 'Downtown Eastside historical photograph comparison';
+    photoFrame.style.width = '100%';
+    photoFrame.style.height = '100%';
+    photoFrame.style.border = '0';
+
+    photoPanel.appendChild(photoFrame);
+    document.body.appendChild(photoPanel);
+
+    // The course template marks the current chapter with the class active.
+    function updatePhotoPanel() {
+        photoPanel.hidden =
+            !downtownChapter.classList.contains('active');
+    }
+
+    // Watch for the template activating or leaving this chapter.
+    const chapterObserver = new MutationObserver(updatePhotoPanel);
+
+    chapterObserver.observe(downtownChapter, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+    updatePhotoPanel();
+});
