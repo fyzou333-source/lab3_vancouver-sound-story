@@ -1,9 +1,9 @@
 var config = {
     // The basemap style. OpenFreeMap's styles need no account and no key.
-    style: "https://tiles.openfreemap.org/styles/liberty",
+    style: "./sound-style.json",
 
     // A marker at the centre of each chapter's view
-    showMarkers: true,
+    showMarkers: false,
     markerColor: "#3FB1CE",
 
     // A small overview map in one corner
@@ -54,7 +54,7 @@ var config = {
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
-              {
+        {
             alignment: "left",
             title: "Listening to the Downtown Eastside",
             description: "Begin by listening. Which sounds stand out, and which remain in the background? This recording is identified as the Downtown Eastside in the GEOG 250 Tapestry activity. The map shows the general area, not the exact recording location.",
@@ -73,20 +73,20 @@ var config = {
         },
         {
             alignment: "right",
-            title: "Land use areas on the campus",
-            description: "Chapter two. UBC land use areas fade in. Each colour shows UBC's planning status for the area. The legend uses the words in UBC's data. Move the mouse over an area to see its name. In this chapter, you can also drag the map and zoom with the + and − buttons.",
-            location: { center: [-123.245, 49.26], zoom: 13, pitch: 0, bearing: 0 },
-            // The legend: the colours of the landuse layer's paint, with their meaning
-            legend: [
-                { color: "#1b9e77", label: "Existing" },
-                { color: "#d95f02", label: "Expansion" },
-                { color: "#7570b3", label: "2050" },
-                { color: "#e7298a", label: "Future 2050+" }
-            ],
-            // The layer landuse, at opacity 0.6. (show: ["landuse"] would show it fully.)
-            show: { landuse: 0.6 },
-            // The reader can move and zoom the map in this chapter
-            exploreAllowed: true
+            title: "Chinatown: Listening to Lunar New Year",
+            description: "This recording is identified as Lunar New Year in Chinatown in the GEOG 250 Tapestry activity. Listen for sounds of gathering and celebration. How might a recording made during a special event shape your impression of a neighbourhood?",
+            location: {
+                center: [-123.10147, 49.28014],
+                zoom: 16.65,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
+            exploreAllowed: true,
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/3mMFN4uYSp8?start=1",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. Compare this recording with the Downtown Eastside chapter. Which differences might relate to the occasion rather than the location? The orange point represents the area, not the exact recording location. Recording supplied through the GEOG 250 Tapestry activity."
         },
         {
             alignment: "center",
