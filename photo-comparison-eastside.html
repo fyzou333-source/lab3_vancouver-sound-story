@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Downtown Eastside photograph comparison</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      color: #333333;
+      background: #ffffff;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    button {
+      padding: 8px;
+      margin: 0 4px 12px 0;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #333333;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      background: #333333;
+      color: #ffffff;
+    }
+
+    #comparison {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #eeeeee;
+      overflow: hidden;
+    }
+
+    #comparison img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #oldPhoto {
+      clip-path: inset(0 50% 0 0);
+      background: #eeeeee;
+    }
+
+    #divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 3px #333333;
+      pointer-events: none;
+    }
+
+    .year {
+      position: absolute;
+      top: 10px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    #oldYear {
+      left: 10px;
+    }
+
+    #newYear {
+      right: 10px;
+    }
+
+    #photoSlider {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      accent-color: #D55E00;
+    }
+
+    #credits, #comparisonNote {
+      font-size: 11px;
+      color: #666666;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Then and later</h2>
+
+  <button id="carnegieButton" aria-pressed="true">
+    Carnegie building
+  </button>
+
+  <button id="hastingsButton" aria-pressed="false">
+    Hastings Street
+  </button>
+
+  <div id="comparison">
+    <!-- The later photograph forms the background. -->
+    <img
+      id="newPhoto"
+      src="./carnegie-2014.jpg"
+      alt="Carnegie Community Centre in February 2014"
+    />
+
+    <!-- The slider reveals part of the historical photograph. -->
+    <img
+      id="oldPhoto"
+      src="./carnegie-1904.jpg"
+      alt="Carnegie Library in 1904"
+    />
+
+    <div id="divider"></div>
+    <span class="year" id="oldYear">1904</span>
+    <span class="year" id="newYear">2014</span>
+  </div>
+
+  <label for="photoSlider">
+    Slide to compare the photographs
+  </label>
+
+  <input
+    id="photoSlider"
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-valuetext="Historical photograph covers 50 percent"
+  />
+
+  <p id="photoCaption">
+    The Carnegie building at Main and Hastings: 1904 and February 2014.
+  </p>
+
+  <p id="credits">
+    1904: Philip Timms, Vancouver Public Library 3424.
+    2014: Rebecca Blissett.
+  </p>
+
+  <p id="comparisonNote">
+    Viewpoints and framing differ. The photographs are not precisely
+    aligned. The later photographs date to 2014, not the present.
+    They do not document the location or date of the sound recording.
+  </p>
+
+  <p>
+    <a
+      href="https://www.vancouverisawesome.com/courier-archive/news/downtown-eastside-then-and-now-2969481"
+      target="_blank"
+      rel="noopener"
+    >Source: Downtown Eastside: Then and Now</a>
+  </p>
+
+  <script>
+    const slider = document.getElementById('photoSlider');
+    const oldPhoto = document.getElementById('oldPhoto');
+    const newPhoto = document.getElementById('newPhoto');
+    const divider = document.getElementById('divider');
+    const oldYear = document.getElementById('oldYear');
+    const caption = document.getElementById('photoCaption');
+    const credits = document.getElementById('credits');
+
+    const carnegieButton = document.getElementById('carnegieButton');
+    const hastingsButton = document.getElementById('hastingsButton');
+
+    // Keep both photographs at full size and change the visible portion.
+    function updateComparison() {
+      const position = Number(slider.value);
+
+      oldPhoto.style.clipPath =
+        'inset(0 ' + (100 - position) + '% 0 0)';
+
+      divider.style.left = position + '%';
+
+      slider.setAttribute(
+        'aria-valuetext',
+        'Historical photograph covers ' + position + ' percent'
+      );
+    }
+
+    slider.addEventListener('input', updateComparison);
+
+    function showCarnegie() {
+      oldPhoto.src = './carnegie-1904.jpg';
+      oldPhoto.alt = 'Carnegie Library in 1904';
+
+      newPhoto.src = './carnegie-2014.jpg';
+      newPhoto.alt = 'Carnegie Community Centre in February 2014';
+
+      oldYear.textContent = '1904';
+
+      caption.textContent =
+        'The Carnegie building at Main and Hastings: 1904 and February 2014.';
+
+      credits.textContent =
+        '1904: Philip Timms, Vancouver Public Library 3424. ' +
+        '2014: Rebecca Blissett.';
+
+      carnegieButton.setAttribute('aria-pressed', 'true');
+      hastingsButton.setAttribute('aria-pressed', 'false');
+
+      slider.value = 50;
+      updateComparison();
+    }
+
+    function showHastings() {
+      oldPhoto.src = './hastings-1915.jpg';
+      oldPhoto.alt = 'Looking west on Hastings from Carrall Street in 1915';
+
+      newPhoto.src = './hastings_carrallst-2014.jpg';
+      newPhoto.alt =
+        'Looking west on Hastings from Carrall Street in February 2014';
+
+      oldYear.textContent = '1915';
+
+      caption.textContent =
+        'Looking west on Hastings Street from Carrall Street: ' +
+        '1915 and February 2014.';
+
+      credits.textContent =
+        '1915: R. Broadbridge Studio, Vancouver Public Library 8395. ' +
+        '2014: Rebecca Blissett.';
+
+      carnegieButton.setAttribute('aria-pressed', 'false');
+      hastingsButton.setAttribute('aria-pressed', 'true');
+
+      slider.value = 50;
+      updateComparison();
+    }
+
+    carnegieButton.addEventListener('click', showCarnegie);
+    hastingsButton.addEventListener('click', showHastings);
+  </script>
+</body>
+
+</html>
