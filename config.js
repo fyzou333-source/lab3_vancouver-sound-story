@@ -54,12 +54,22 @@ var config = {
 
     // The chapters, in the order a reader scrolls through them
     chapters: [
-        {
+              {
             alignment: "left",
-            title: "The Geography Building",
-            description: "Chapter one. The marker shows the Geography Building. The UBC Vancouver campus is on the traditional, ancestral and unceded territory of the <a href='https://www.musqueam.bc.ca/' target='_blank'>xʷməθkʷəy̓əm (Musqueam)</a> people.",
-            location: { center: [-123.2561, 49.2660], zoom: 16, pitch: 45, bearing: -20 }
-            // No show line: this chapter shows no layers
+            title: "Listening to the Downtown Eastside",
+            description: "Begin by listening. Which sounds stand out, and which remain in the background? This recording is identified as the Downtown Eastside in the GEOG 250 Tapestry activity. The map shows the general area, not the exact recording location.",
+            location: {
+                center: [-123.10739, 49.27946],
+                zoom: 14.25,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
+            exploreAllowed: true,
+            // A video from YouTube, shown in the panel
+            embed: "https://www.youtube.com/embed/V1DfrjCaLB8",
+            embedHeight: 250,
+            descriptionAfter: "Press Play to listen. You can drag and zoom the map to explore the surrounding area. Source: Siobhán, GEOG250_Week4B – SpatialAudio 1, on YouTube. Consider how this short recording shapes your impression of the neighbourhood and what it leaves unheard."
         },
         {
             alignment: "right",
