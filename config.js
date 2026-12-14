@@ -56,11 +56,26 @@ var config = {
     chapters: [
         {
             alignment: "left",
+            title: "Listen to Vancouver",
+            description: "Six recordings offer different ways of experiencing Vancouver. Scroll to explore their settings, listen to each recording, and consider how place and occasion shape what we hear. Orange points show representative locations, not confirmed recording positions.",
+            location: {
+                center: [-123.155, 49.275],
+                zoom: 11.5,
+                pitch: 0.00,
+                bearing: 0.00
+            },
+            showMarker: false,
+            showInset: false
+        },
+
+        
+        {
+            alignment: "left",
             title: "Listening to the Downtown Eastside",
             description: "Begin by listening. Which sounds stand out, and which remain in the background? This recording is identified as the Downtown Eastside in the GEOG 250 Tapestry activity. The map shows the general area, not the exact recording location.",
             location: {
-                center: [-123.10739, 49.27946],
-                zoom: 14.25,
+                center: [-123.08974, 49.28301],
+                zoom: 16.65,
                 pitch: 0.00,
                 bearing: 0.00
             },
