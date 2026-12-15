@@ -27,7 +27,17 @@ var config = {
     title: "A City Through Sound: Vancouver",
     subtitle: "Exploring places through sound, photographs, and history.",
     byline: "By Fengyu Zou",
-    footer: "Data: <a href='https://github.com/UBCGeodata/ubc-geospatial-opendata' target='_blank'>UBC Geodata</a>. Imagery: EOxCloudless <a href='https://cloudless.eox.at' target='_blank'>https://cloudless.eox.at</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024). Elevation (chapter four): Terrain Tiles, accessed on 29 October 2026 from <a href='https://registry.opendata.aws/terrain-tiles' target='_blank'>https://registry.opendata.aws/terrain-tiles</a>. Videos: Musqueam Indian Band (chapter five) and Metro Vancouver (chapter six), on Vimeo. Basemap: <a href='https://openfreemap.org/' target='_blank'>OpenFreeMap</a>, <a href='https://openmaptiles.org/' target='_blank'>OpenMapTiles</a>, © <a href='https://www.openstreetmap.org/copyright' target='_blank'>OpenStreetMap contributors</a>. Created using the <a href='https://github.com/opengeos/maplibre-gl-storymaps' target='_blank'>MapLibre Storytelling</a> template, inspired by <a href='https://github.com/mapbox/storytelling' target='_blank'>Mapbox Storytelling</a>.",
+    footer: "Created by Fengyu Zou for GEOG 472 Exploratory Lab 3. " +
+        "Sound recordings: GEOG 250 Tapestry activity, hosted on YouTube. " +
+        "Archival report and Pacific Spirit historical account: CBC News. " +
+        "Photograph credits and historical sources appear in the chapter panels and popups. " +
+        "Orange points represent selected areas or venues, not confirmed recording positions. " +
+        "Basemap: <a href='https://openfreemap.org/' target='_blank'>OpenFreeMap</a>, " +
+        "<a href='https://openmaptiles.org/' target='_blank'>OpenMapTiles</a>, " +
+        "© <a href='https://www.openstreetmap.org/copyright' target='_blank'>OpenStreetMap contributors</a>. " +
+        "Built using the course's " +
+        "<a href='https://github.com/FoldingSpace/maplibre-storymap' target='_blank'>MapLibre story map template</a>. " +
+        "AI assistance is documented in the project README.",
 
     // The layers your story can show. Each layer starts invisible.
     // A chapter shows a layer when the layer's id is in the chapter's show list.
