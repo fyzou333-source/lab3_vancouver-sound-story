@@ -125,6 +125,7 @@ var config = {
         },
         {
             alignment: "left",
+            id: "stanley-park",
             title: "Listening to Stanley Park",
             description: "The GEOG 250 Tapestry activity identifies this recording as Stanley Park. Listen for sounds that draw your attention and those that blend into the background. How does listening shape your impression of this place?",
             location: {
@@ -590,6 +591,56 @@ document.addEventListener('DOMContentLoaded', function () {
             updateArena();
         }
     });
+
+    // Show historical information beside the Stanley Park recording.
+document.addEventListener('DOMContentLoaded', function () {
+
+    const stanleyChapter = document.getElementById('stanley-park');
+
+    // Create a scrollable information page on the right.
+    const stanleyPanel = document.createElement('div');
+    stanleyPanel.id = 'stanley-history-panel';
+    stanleyPanel.hidden = true;
+
+    stanleyPanel.style.position = 'fixed';
+    stanleyPanel.style.top = '100px';
+    stanleyPanel.style.right = '20px';
+    stanleyPanel.style.width = '34vw';
+    stanleyPanel.style.maxWidth = '440px';
+    stanleyPanel.style.height = '72vh';
+    stanleyPanel.style.maxHeight = '680px';
+    stanleyPanel.style.background = '#ffffff';
+    stanleyPanel.style.borderRadius = '7px';
+    stanleyPanel.style.boxShadow =
+        '0 2px 8px rgba(0, 0, 0, 0.18)';
+    stanleyPanel.style.overflow = 'hidden';
+    stanleyPanel.style.zIndex = '5';
+
+    const stanleyFrame = document.createElement('iframe');
+    stanleyFrame.src = './stanley-history.html';
+    stanleyFrame.title = 'Stanley Park historical information';
+    stanleyFrame.style.width = '100%';
+    stanleyFrame.style.height = '100%';
+    stanleyFrame.style.border = '0';
+
+    stanleyPanel.appendChild(stanleyFrame);
+    document.body.appendChild(stanleyPanel);
+
+    // Follow the chapter's active status in the course template.
+    function updateStanleyPanel() {
+        stanleyPanel.hidden =
+            !stanleyChapter.classList.contains('active');
+    }
+
+    const stanleyObserver = new MutationObserver(updateStanleyPanel);
+
+    stanleyObserver.observe(stanleyChapter, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+    updateStanleyPanel();
+});
 
     updateArenaPanel();
 });
