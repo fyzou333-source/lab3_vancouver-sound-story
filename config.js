@@ -592,7 +592,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Show historical information beside the Stanley Park recording.
+    updateArenaPanel();
+});
+
+// Show historical information beside the Stanley Park recording.
 document.addEventListener('DOMContentLoaded', function () {
 
     const stanleyChapter = document.getElementById('stanley-park');
@@ -640,7 +643,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     updateStanleyPanel();
-});
-
-    updateArenaPanel();
 });
