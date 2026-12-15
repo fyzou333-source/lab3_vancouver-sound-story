@@ -395,6 +395,10 @@ document.addEventListener('DOMContentLoaded', function () {
         attributeFilter: ['class']
     });
 
+    updateHistoryPanel();
+
+});
+
     // Explore the Canucks' two home arenas using a period slider.
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -588,7 +592,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     updateArenaPanel();
-});
-
-    updateHistoryPanel();
 });
