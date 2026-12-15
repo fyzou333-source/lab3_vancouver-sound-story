@@ -106,6 +106,8 @@ var config = {
         },
         {
             alignment: "right",
+            id: "rogers-arena",
+            style: "./sound-style-arenas.json",
             title: "Listening to Rogers Arena",
             description: "The GEOG 250 Tapestry activity identifies this recording as Rogers Arena. Listen for changes in rhythm, intensity, and the relationship between individual and collective sounds. How does the recording suggest the size or character of the space?",
             location: {
@@ -392,6 +394,201 @@ document.addEventListener('DOMContentLoaded', function () {
         attributes: true,
         attributeFilter: ['class']
     });
+
+    // Explore the Canucks' two home arenas using a period slider.
+document.addEventListener('DOMContentLoaded', function () {
+
+    const map = window.map;
+    const arenaChapter = document.getElementById('rogers-arena');
+
+    // Create the history controls on the left of the map.
+    const arenaPanel = document.createElement('div');
+    arenaPanel.id = 'arena-history-panel';
+    arenaPanel.hidden = true;
+
+    arenaPanel.style.position = 'fixed';
+    arenaPanel.style.top = '100px';
+    arenaPanel.style.left = '20px';
+    arenaPanel.style.width = '30vw';
+    arenaPanel.style.maxWidth = '360px';
+    arenaPanel.style.maxHeight = '72vh';
+    arenaPanel.style.overflowY = 'auto';
+    arenaPanel.style.padding = '16px';
+    arenaPanel.style.boxSizing = 'border-box';
+    arenaPanel.style.background = '#ffffff';
+    arenaPanel.style.borderRadius = '7px';
+    arenaPanel.style.boxShadow =
+        '0 2px 8px rgba(0, 0, 0, 0.18)';
+    arenaPanel.style.fontFamily = 'Arial, sans-serif';
+    arenaPanel.style.fontSize = '13px';
+    arenaPanel.style.lineHeight = '1.5';
+    arenaPanel.style.zIndex = '5';
+
+    // These controls stay together while their content changes.
+    arenaPanel.innerHTML = `
+        <h2 style="font-size: 19px; margin: 0 0 10px;">
+            Two Arenas, One Team
+        </h2>
+
+        <p>
+            Move the slider to explore the Canucks'
+            former and later NHL home venues.
+        </p>
+
+        <label for="arenaSlider">Choose a home-venue period</label>
+
+        <input
+            id="arenaSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="1"
+            value="1"
+            style="display: block; width: 100%; margin: 12px 0;"
+        />
+
+        <div style="display: flex; justify-content: space-between;">
+            <span>1970–1995</span>
+            <span>1995 onward</span>
+        </div>
+
+        <h3 id="arenaName" style="font-size: 16px;"></h3>
+        <p id="arenaPeriod"></p>
+
+        <img
+            id="arenaPhoto"
+            alt=""
+            style="display: block; width: 100%;
+                   max-height: 220px; object-fit: contain;"
+        />
+
+        <p id="arenaCaption"
+           style="font-size: 11px; color: #666666;"></p>
+
+        <p id="arenaDescription"></p>
+
+        <p>
+            <a id="arenaSource" target="_blank" rel="noopener">
+                Read the source ↗
+            </a>
+        </p>
+
+        <button id="showBothArenas"
+                style="padding: 8px 12px; cursor: pointer;">
+            Show both venues
+        </button>
+
+        <p style="font-size: 11px; color: #666666;">
+            The slider selects venue periods, not photograph dates.
+            The recording on the right is identified as Rogers Arena;
+            it does not represent Pacific Coliseum's historical sounds.
+        </p>
+    `;
+
+    document.body.appendChild(arenaPanel);
+
+    const slider = document.getElementById('arenaSlider');
+    const arenaName = document.getElementById('arenaName');
+    const arenaPeriod = document.getElementById('arenaPeriod');
+    const arenaPhoto = document.getElementById('arenaPhoto');
+    const arenaCaption = document.getElementById('arenaCaption');
+    const arenaDescription = document.getElementById('arenaDescription');
+    const arenaSource = document.getElementById('arenaSource');
+
+    // Read the two venue records saved in the Maputnik style.
+    function getArenaFeatures() {
+        if (!map.getLayer('canucks-venue-points')) {
+            return [];
+        }
+
+        return map.getStyle().sources['canucks-venues'].data.features;
+    }
+
+    function updateArena() {
+        const venues = getArenaFeatures();
+
+        if (venues.length === 0) {
+            return;
+        }
+
+        const venue = venues[Number(slider.value)];
+        const properties = venue.properties;
+
+        arenaName.textContent = properties.name;
+        arenaPeriod.textContent = 'Canucks home venue: ' + properties.era;
+        arenaPhoto.src = properties.image;
+        arenaPhoto.alt = properties.image_caption;
+        arenaCaption.textContent = properties.image_caption;
+        arenaDescription.textContent = properties.description;
+        arenaSource.href = properties.source;
+
+        slider.setAttribute(
+            'aria-valuetext',
+            properties.name + ', ' + properties.era
+        );
+
+        // Move to the view selected earlier using the course helper.
+        map.flyTo({
+            center: venue.geometry.coordinates,
+            zoom: Number(properties.view_zoom),
+            pitch: 0,
+            bearing: 0,
+            duration: 1600
+        });
+    }
+
+    slider.addEventListener('input', updateArena);
+
+    // Reveal the geographic relationship between the two arenas.
+    document.getElementById('showBothArenas')
+        .addEventListener('click', function () {
+
+            const venues = getArenaFeatures();
+
+            if (venues.length === 0) {
+                return;
+            }
+
+            const bounds = new window.maplibregl.LngLatBounds();
+
+            venues.forEach(function (venue) {
+                bounds.extend(venue.geometry.coordinates);
+            });
+
+            map.fitBounds(bounds, {
+                padding: 80,
+                maxZoom: 12,
+                duration: 1600
+            });
+        });
+
+    // Display this panel only during the Rogers Arena chapter.
+    function updateArenaPanel() {
+        const active = arenaChapter.classList.contains('active');
+
+        arenaPanel.hidden = !active;
+
+        if (active) {
+            updateArena();
+        }
+    }
+
+    const arenaObserver = new MutationObserver(updateArenaPanel);
+
+    arenaObserver.observe(arenaChapter, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+    // Chapter styles load asynchronously, so also update once ready.
+    map.on('style.load', function () {
+        if (arenaChapter.classList.contains('active')) {
+            updateArena();
+        }
+    });
+
+    updateArenaPanel();
+});
 
     updateHistoryPanel();
 });
