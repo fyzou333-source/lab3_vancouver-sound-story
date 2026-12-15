@@ -156,16 +156,18 @@ var config = {
             // A video from YouTube, shown in the panel
             embed: "https://www.youtube.com/embed/7RwS_r1zvlU",
             embedHeight: 250,
-            descriptionAfter: "Press Play to listen. Waterfront is shown as a representative transit location; the recording has not been confirmed as originating here. Compare this recording with the other chapters. What can sound tell you about a place, and what requires additional context? Recording supplied through the GEOG 250 Tapestry activity.
+            descriptionAfter: "<p>Press Play to listen. Waterfront is shown as a representative " +
+                "transit location; the recording has not been confirmed as originating here. " +
+                "Compare this recording with the other chapters. What can sound tell you " +
+                "about a place, and what requires additional context? " +
+                "Recording supplied through the GEOG 250 Tapestry activity.</p>" +
                 "<img src='./waterfront-exterior.jpg' " +
                 "alt='Waterfront Station exterior illuminated at night' " +
                 "style='width:100%; height:auto; display:block;'>" +
                 "<p>Waterfront Station exterior at night. Image source: " +
                 "<a href='https://www.tourbytransit.com/vancouver/things-to-do/waterfront_station' " +
                 "target='_blank' rel='noopener'>TourbyTransit</a>. " +
-                "Photographer and photograph date unverified.</p>" +
-                "<p>Waterfront is a representative transit location in this map; " +
-                "the recording's exact location is unknown.</p>"
+                "Photographer and photograph date unverified.</p>"
         }
     ]
 };
