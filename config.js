@@ -165,7 +165,7 @@ var config = {
                 "target='_blank' rel='noopener'>TourbyTransit</a>. " +
                 "Photographer and photograph date unverified.</p>" +
                 "<p>Waterfront is a representative transit location in this map; " +
-                "the recording's exact location is unknown.</p>""
+                "the recording's exact location is unknown.</p>"
         }
     ]
 };
