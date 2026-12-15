@@ -7,7 +7,7 @@ var config = {
     markerColor: "#3FB1CE",
 
     // A small overview map in one corner
-    inset: true,
+    inset: false,
     insetStyle: "https://tiles.openfreemap.org/styles/positron",
     insetPosition: "bottom-right", // "top-left", "top-right", "bottom-left" or "bottom-right"
     insetZoom: 3,
@@ -88,6 +88,7 @@ var config = {
         },
         {
             alignment: "left",
+            id: "pacific-spirit",
             title: "Listening to Pacific Spirit Park",
             description: "The GEOG 250 Tapestry activity identifies this recording as Pacific Spirit Park. Listen before deciding how to describe this soundscape. Which sounds seem nearby, and which seem distant? Does your attention shift as the recording continues?",
             location: {
@@ -327,4 +328,56 @@ document.addEventListener('DOMContentLoaded', function () {
         placePopup.remove();
         map.getCanvas().style.cursor = '';
     });
+});
+
+    // Show the historical account during the Pacific Spirit Park chapter.
+document.addEventListener('DOMContentLoaded', function () {
+
+    const pacificChapter = document.getElementById('pacific-spirit');
+
+    // Place the history panel on the right of the map.
+    const historyPanel = document.createElement('div');
+    historyPanel.id = 'pacific-history-panel';
+    historyPanel.hidden = true;
+
+    historyPanel.style.position = 'fixed';
+    historyPanel.style.top = '100px';
+    historyPanel.style.right = '20px';
+    historyPanel.style.width = '34vw';
+    historyPanel.style.maxWidth = '440px';
+    historyPanel.style.height = '72vh';
+    historyPanel.style.maxHeight = '680px';
+    historyPanel.style.background = '#ffffff';
+    historyPanel.style.borderRadius = '7px';
+    historyPanel.style.boxShadow =
+        '0 2px 8px rgba(0, 0, 0, 0.18)';
+    historyPanel.style.overflow = 'hidden';
+    historyPanel.style.zIndex = '5';
+
+    // The embedded page scrolls vertically inside the panel.
+    const historyFrame = document.createElement('iframe');
+    historyFrame.src = './pacific-history.html';
+    historyFrame.title =
+        'Musqueam perspectives on Pacific Spirit Park';
+    historyFrame.style.width = '100%';
+    historyFrame.style.height = '100%';
+    historyFrame.style.border = '0';
+
+    historyPanel.appendChild(historyFrame);
+    document.body.appendChild(historyPanel);
+
+    // Follow the active chapter set by the course template.
+    function updateHistoryPanel() {
+        historyPanel.hidden =
+            !pacificChapter.classList.contains('active');
+    }
+
+    const historyObserver = new MutationObserver(updateHistoryPanel);
+
+    historyObserver.observe(pacificChapter, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+    updateHistoryPanel();
 });
