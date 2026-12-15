@@ -4,6 +4,7 @@ An interactive story map exploring Vancouver through sound recordings, photograp
 
 (https://fyzou333-source.github.io/lab3_vancouver-sound-story/)
 
+<img width="1557" height="913" alt="open" src="https://github.com/user-attachments/assets/d98fed65-0513-4ebf-ae14-dc7a7a203614" />
 
 
 Project Workflow
@@ -12,9 +13,12 @@ The overall idea was inspired by another course that I’m currently taking GEOG
 
 I used Maputnik to prepare the map styles and GeoJSON sources before uploading the exported JSON files to GitHub. The main style contains six representative sound locations. Additional chapter styles introduce four places in Chinatown and the two arenas associated with the Vancouver Canucks. Chapter settings control the map’s centre and zoom, while additional JavaScript displays the relevant information panels.
 
+<img width="1554" height="915" alt="chapt1" src="https://github.com/user-attachments/assets/53fdc3ad-a433-495f-88b1-d699edac4136" />
+
+
 Each chapter connects listening with a different way of exploring a place. The Downtown Eastside chapter includes photograph sliders comparing the Carnegie building and Hastings Street across different years. Chinatown has four clickable points with photographs, information, and visiting tips. Pacific Spirit Regional Park includes a scrolling panel about Musqueam perspectives on the park’s creation, alongside a CBC archival report.
 
-
+<img width="1554" height="918" alt="chapt4" src="https://github.com/user-attachments/assets/6f7c3d00-f0b5-44c2-85e5-0236c9b8219c" />
 
 For Rogers Arena, I created a slider that moves between Pacific Coliseum and General Motors Place, now Rogers Arena. It changes the map view, photograph, and information to explain the Canucks’ move between venues in 1995. Stanley Park has a historical information panel and an archival photograph, while the transit chapter displays a photograph of Waterfront Station.
 
