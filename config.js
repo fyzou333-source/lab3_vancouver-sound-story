@@ -209,3 +209,122 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updatePhotoPanel();
 });
+
+// Click a Chinatown visitor location to show its photograph and information.
+document.addEventListener('DOMContentLoaded', function () {
+
+    const map = window.map;
+    const maplibregl = window.maplibregl;
+
+    const placePopup = new maplibregl.Popup({
+        maxWidth: '300px',
+        anchor: 'right',
+        offset: 14,
+        closeOnMove: true
+    });
+
+    // Find a blue marker under the mouse.
+    // This layer exists only in the Chinatown style.
+    function getChinatownPlaces(e) {
+        if (!map.getLayer('chinatown-points')) {
+            return [];
+        }
+
+        return map.queryRenderedFeatures(e.point, {
+            layers: ['chinatown-points']
+        });
+    }
+
+    map.on('mousemove', function (e) {
+        if (!map.getLayer('chinatown-points')) {
+            return;
+        }
+
+        const places = getChinatownPlaces(e);
+
+        map.getCanvas().style.cursor =
+            places.length > 0 ? 'pointer' : '';
+    });
+
+    map.on('click', function (e) {
+        const places = getChinatownPlaces(e);
+
+        if (places.length === 0) {
+            return;
+        }
+
+        const place = places[0];
+        const properties = place.properties;
+
+        // Build the popup using the fields saved in Maputnik.
+        const content = document.createElement('div');
+        content.style.fontFamily = 'Arial, sans-serif';
+        content.style.fontSize = '13px';
+        content.style.lineHeight = '1.5';
+        content.style.maxHeight = '55vh';
+        content.style.overflowY = 'auto';
+
+        const title = document.createElement('p');
+        title.textContent = properties.name;
+        title.style.fontSize = '16px';
+        title.style.fontWeight = 'bold';
+        title.style.margin = '8px 0';
+        content.appendChild(title);
+
+        const address = document.createElement('p');
+        address.textContent = properties.address;
+        content.appendChild(address);
+
+        const photograph = document.createElement('img');
+        photograph.src = properties.image;
+        photograph.alt = properties.image_alt;
+        photograph.style.width = '100%';
+        photograph.style.maxHeight = '180px';
+        photograph.style.objectFit = 'contain';
+        photograph.style.display = 'block';
+        content.appendChild(photograph);
+
+        const description = document.createElement('p');
+        description.textContent = properties.description;
+        content.appendChild(description);
+
+        const tip = document.createElement('p');
+        tip.textContent = 'Visitor tip: ' + properties.tip;
+        content.appendChild(tip);
+
+        const photoCredit = document.createElement('p');
+        photoCredit.textContent = 'Photo source: ' + properties.photo_source;
+        photoCredit.style.fontSize = '11px';
+        photoCredit.style.color = '#666666';
+        content.appendChild(photoCredit);
+
+        const websiteParagraph = document.createElement('p');
+        const websiteLink = document.createElement('a');
+        websiteLink.href = properties.website;
+        websiteLink.textContent = 'Place information / supplied photo source';
+        websiteLink.target = '_blank';
+        websiteLink.rel = 'noopener';
+        websiteParagraph.appendChild(websiteLink);
+        content.appendChild(websiteParagraph);
+
+        const sourceParagraph = document.createElement('p');
+        const sourceLink = document.createElement('a');
+        sourceLink.href = properties.tip_source;
+        sourceLink.textContent = "Tips adapted from Vancouver's Best Places";
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener';
+        sourceParagraph.appendChild(sourceLink);
+        content.appendChild(sourceParagraph);
+
+        placePopup
+            .setLngLat(place.geometry.coordinates)
+            .setDOMContent(content)
+            .addTo(map);
+    });
+
+    // Remove the popup when a chapter changes the map style.
+    map.on('style.load', function () {
+        placePopup.remove();
+        map.getCanvas().style.cursor = '';
+    });
+});
