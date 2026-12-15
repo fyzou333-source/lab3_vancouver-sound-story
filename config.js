@@ -356,7 +356,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // The embedded page scrolls vertically inside the panel.
     const historyFrame = document.createElement('iframe');
-    historyFrame.src = './pacific-history.html';
+    historyFrame.src = 'about:blank';
+    historyFrame.allowFullscreen = true;
     historyFrame.title =
         'Musqueam perspectives on Pacific Spirit Park';
     historyFrame.style.width = '100%';
@@ -367,9 +368,22 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(historyPanel);
 
     // Follow the active chapter set by the course template.
-    function updateHistoryPanel() {
-        historyPanel.hidden =
-            !pacificChapter.classList.contains('active');
+        function updateHistoryPanel() {
+        const active = pacificChapter.classList.contains('active');
+
+        historyPanel.hidden = !active;
+
+        if (active) {
+            // Load the history page when entering Pacific Spirit.
+            if (historyFrame.getAttribute('src') !== './pacific-history.html') {
+                historyFrame.src = './pacific-history.html';
+            }
+        } else {
+            // Unload the page to stop its video when leaving.
+            if (historyFrame.getAttribute('src') !== 'about:blank') {
+                historyFrame.src = 'about:blank';
+            }
+        }
     }
 
     const historyObserver = new MutationObserver(updateHistoryPanel);
