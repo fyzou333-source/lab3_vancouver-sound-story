@@ -74,8 +74,8 @@ var config = {
             style: "./sound-style-chinatown.json",
             description: "This recording is identified as Lunar New Year in Chinatown in the GEOG 250 Tapestry activity. Listen for sounds of gathering and celebration. How might a recording made during a special event shape your impression of a neighbourhood?",
             location: {
-                center: [-123.10466, 49.28019],
-                zoom: 16.42,
+                center: [-123.10274, 49.28019],
+                zoom: 16.39,
                 pitch: 0.00,
                 bearing: 0.00
             },
